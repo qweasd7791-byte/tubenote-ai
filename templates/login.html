@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>TubeNote AI Login</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Pretendard', sans-serif;
+    }
+
+    body{
+
+      min-height:100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+
+      background:
+      linear-gradient(
+        135deg,
+        #eef2ff 0%,
+        #dff7f3 100%
+      );
+    }
+
+    /* 배경 블러 */
+
+    .blur{
+
+      position:absolute;
+
+      border-radius:50%;
+
+      filter:blur(100px);
+
+      opacity:0.7;
+    }
+
+    .blur1{
+
+      width:320px;
+      height:320px;
+
+      background:#7c4dff;
+
+      top:-120px;
+      left:-100px;
+    }
+
+    .blur2{
+
+      width:380px;
+      height:380px;
+
+      background:#00c9a7;
+
+      bottom:-150px;
+      right:-120px;
+    }
+
+    /* 카드 */
+
+    .login-card{
+
+      width:100%;
+      max-width:470px;
+
+      padding:50px 42px;
+
+      border-radius:38px;
+
+      background:
+      rgba(255,255,255,0.45);
+
+      backdrop-filter:blur(24px);
+
+      border:
+      1px solid rgba(255,255,255,0.35);
+
+      box-shadow:
+      0 15px 45px rgba(0,0,0,0.08);
+
+      position:relative;
+
+      z-index:10;
+    }
+
+    /* 제목 */
+
+    .title{
+
+      text-align:center;
+
+      margin-bottom:40px;
+    }
+
+    .title h1{
+
+      font-size:44px;
+
+      margin-bottom:14px;
+
+      color:#111827;
+    }
+
+    .title p{
+
+      color:#6b7280;
+
+      line-height:1.7;
+
+      font-size:16px;
+    }
+
+    /* 입력 */
+
+    .input-group{
+
+      margin-bottom:18px;
+    }
+
+    .input-group input{
+
+      width:100%;
+
+      border:none;
+      outline:none;
+
+      padding:20px;
+
+      border-radius:20px;
+
+      font-size:16px;
+
+      background:white;
+
+      box-shadow:
+      0 4px 15px rgba(0,0,0,0.04);
+    }
+
+    /* 버튼 */
+
+    .login-btn{
+
+      width:100%;
+
+      border:none;
+
+      padding:20px;
+
+      border-radius:20px;
+
+      margin-top:10px;
+
+      cursor:pointer;
+
+      font-size:17px;
+      font-weight:700;
+
+      color:white;
+
+      background:
+      linear-gradient(
+        135deg,
+        #6c63ff,
+        #8b5cf6
+      );
+
+      transition:0.3s;
+    }
+
+    .login-btn:hover{
+
+      transform:translateY(-2px);
+
+      opacity:0.95;
+    }
+
+    /* 구분선 */
+
+    .divider{
+
+      display:flex;
+      align-items:center;
+
+      gap:12px;
+
+      margin:30px 0;
+
+      color:#9ca3af;
+
+      font-size:14px;
+    }
+
+    .divider::before,
+    .divider::after{
+
+      content:'';
+
+      flex:1;
+
+      height:1px;
+
+      background:#d1d5db;
+    }
+
+    /* 소셜 버튼 */
+
+    .social-btn{
+
+      width:100%;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      gap:10px;
+
+      padding:18px;
+
+      border:none;
+
+      border-radius:20px;
+
+      cursor:pointer;
+
+      font-size:16px;
+      font-weight:600;
+
+      transition:0.3s;
+
+      margin-bottom:14px;
+    }
+
+    .social-btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .google-btn{
+
+      background:white;
+
+      color:#111827;
+    }
+
+    .kakao-btn{
+
+      background:#FEE500;
+
+      color:#191919;
+    }
+
+    /* 하단 */
+
+    .bottom{
+
+      margin-top:28px;
+
+      text-align:center;
+
+      color:#6b7280;
+    }
+
+    .bottom a{
+
+      text-decoration:none;
+
+      color:#6c63ff;
+
+      font-weight:700;
+    }
+
+    .bottom a:hover{
+      opacity:0.8;
+    }
+
+    .back-home{
+
+      margin-top:26px;
+
+      display:flex;
+      justify-content:center;
+    }
+
+    .back-home a{
+
+      text-decoration:none;
+
+      padding:14px 24px;
+
+      border-radius:999px;
+
+      background:
+      rgba(255,255,255,0.6);
+
+      backdrop-filter:blur(10px);
+
+      color:#111827;
+
+      font-weight:500;
+
+      transition:0.3s;
+    }
+
+    .back-home a:hover{
+      transform:translateY(-2px);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 배경 -->
+
+  <div class="blur blur1"></div>
+  <div class="blur blur2"></div>
+
+  <!-- 로그인 카드 -->
+
+  <div class="login-card">
+
+    <!-- 제목 -->
+
+    <div class="title">
+
+      <h1>
+        🔐 로그인
+      </h1>
+
+      <p>
+        TubeNote AI에 로그인하고<br>
+        AI 영상 요약 기능을 시작해보세요.
+      </p>
+
+    </div>
+
+    <!-- 로그인 -->
+
+    <form method="POST">
+
+      <div class="input-group">
+
+        <input
+        type="text"
+        name="username"
+        placeholder="아이디"
+        required>
+
+      </div>
+
+      <div class="input-group">
+
+        <input
+        type="password"
+        name="password"
+        placeholder="비밀번호"
+        required>
+
+      </div>
+
+      <button
+      type="submit"
+      class="login-btn">
+
+        로그인
+
+      </button>
+
+    </form>
+
+    <!-- 구분선 -->
+
+    <div class="divider">
+      또는
+    </div>
+
+    <!-- 구글 -->
+
+    <button
+    class="social-btn google-btn"
+    onclick="location.href='/google-login'">
+
+      🌐 Google로 로그인
+
+    </button>
+
+    <!-- 카카오 -->
+
+    <button
+    class="social-btn kakao-btn"
+    onclick="location.href='/kakao-login'">
+
+      💬 카카오로 로그인
+
+    </button>
+
+    <!-- 하단 -->
+
+    <div class="bottom">
+
+      계정이 없으신가요?
+
+      <a href="/register">
+        회원가입
+      </a>
+
+    </div>
+
+    <!-- 메인 -->
+
+    <div class="back-home">
+
+      <a href="/">
+        ← 메인으로
+      </a>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

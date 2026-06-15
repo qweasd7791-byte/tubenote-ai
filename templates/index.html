@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>TubeNote AI</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Pretendard', sans-serif;
+    }
+
+    body{
+
+      min-height:100vh;
+
+      overflow-x:hidden;
+
+      background:
+      linear-gradient(
+        135deg,
+        #eef2ff 0%,
+        #dff7f3 100%
+      );
+
+      color:#111827;
+
+      transition:0.4s;
+    }
+
+    /* 다크모드 */
+
+    body.dark{
+
+      background:
+      linear-gradient(
+        135deg,
+        #0f172a 0%,
+        #111827 100%
+      );
+
+      color:white;
+    }
+
+    body.dark .hero-sub,
+    body.dark .menu-item,
+    body.dark .input-box input{
+
+      color:#d1d5db;
+    }
+
+    body.dark .glass,
+    body.dark .sidebar{
+
+      background:
+      rgba(17,24,39,0.55);
+
+      border:
+      1px solid rgba(255,255,255,0.08);
+    }
+
+    body.dark .input-box input{
+
+      background:
+      rgba(255,255,255,0.05);
+    }
+
+    /* 햄버거 */
+
+    .hamburger{
+
+      position:fixed;
+
+      top:30px;
+      left:30px;
+
+      width:58px;
+      height:58px;
+
+      border-radius:20px;
+
+      background:
+      rgba(255,255,255,0.45);
+
+      backdrop-filter:blur(20px);
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      font-size:28px;
+
+      cursor:pointer;
+
+      z-index:1000;
+
+      box-shadow:
+      0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    /* 사이드바 */
+
+    .sidebar{
+
+      position:fixed;
+
+      top:0;
+      left:-300px;
+
+      width:280px;
+      height:100vh;
+
+      background:
+      rgba(255,255,255,0.55);
+
+      backdrop-filter:blur(25px);
+
+      border-right:
+      1px solid rgba(255,255,255,0.2);
+
+      padding:120px 30px;
+
+      transition:0.4s;
+
+      z-index:999;
+    }
+
+    .sidebar.active{
+      left:0;
+    }
+
+    .menu-item{
+
+      display:block;
+
+      text-decoration:none;
+
+      color:#111827;
+
+      font-size:18px;
+      font-weight:600;
+
+      margin-bottom:28px;
+
+      transition:0.3s;
+    }
+
+    .menu-item:hover{
+
+      transform:translateX(6px);
+
+      color:#7c4dff;
+    }
+
+    /* 우측 상단 */
+
+    .top-right{
+
+      position:fixed;
+
+      top:30px;
+      right:30px;
+
+      display:flex;
+      align-items:center;
+
+      gap:14px;
+
+      z-index:1000;
+    }
+
+    .icon-btn{
+
+      width:58px;
+      height:58px;
+
+      border:none;
+
+      border-radius:20px;
+
+      cursor:pointer;
+
+      background:
+      rgba(255,255,255,0.45);
+
+      backdrop-filter:blur(20px);
+
+      font-size:24px;
+
+      box-shadow:
+      0 10px 30px rgba(0,0,0,0.08);
+
+      transition:0.3s;
+    }
+
+    .icon-btn:hover{
+
+      transform:translateY(-2px);
+    }
+
+    .login-btn{
+
+      text-decoration:none;
+
+      padding:16px 28px;
+
+      border-radius:18px;
+
+      background:
+      linear-gradient(
+        135deg,
+        #6c63ff,
+        #8b5cf6
+      );
+
+      color:white;
+
+      font-weight:600;
+
+      transition:0.3s;
+    }
+
+    .login-btn:hover{
+
+      transform:translateY(-2px);
+    }
+
+    /* 메인 */
+
+    .main{
+
+      min-height:100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      padding:40px;
+    }
+
+    .hero{
+
+      width:100%;
+      max-width:900px;
+
+      text-align:center;
+    }
+
+    .logo{
+
+      font-size:28px;
+      font-weight:800;
+
+      margin-bottom:30px;
+    }
+
+    .hero-title{
+
+      font-size:88px;
+
+      line-height:1.1;
+
+      font-weight:900;
+
+      margin-bottom:28px;
+    }
+
+    .gradient{
+
+    background:
+    linear-gradient(
+        135deg,
+        #6c63ff,
+        #8b5cf6
+    );
+
+    background-clip:text;
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    }
+
+    .hero-sub{
+
+      font-size:22px;
+
+      line-height:1.8;
+
+      color:#6b7280;
+
+      margin-bottom:50px;
+    }
+
+    /* 입력 박스 */
+
+    .glass{
+
+      background:
+      rgba(255,255,255,0.45);
+
+      backdrop-filter:blur(24px);
+
+      border:
+      1px solid rgba(255,255,255,0.35);
+
+      border-radius:36px;
+
+      padding:34px;
+
+      box-shadow:
+      0 15px 45px rgba(0,0,0,0.08);
+    }
+
+    .input-box{
+
+      display:flex;
+
+      gap:18px;
+
+      flex-wrap:wrap;
+    }
+
+    .input-box input{
+
+      flex:1;
+
+      min-width:250px;
+
+      border:none;
+      outline:none;
+
+      padding:22px;
+
+      border-radius:22px;
+
+      font-size:17px;
+
+      background:white;
+    }
+
+    .submit-btn{
+
+      border:none;
+
+      padding:22px 34px;
+
+      border-radius:22px;
+
+      background:
+      linear-gradient(
+        135deg,
+        #6c63ff,
+        #8b5cf6
+      );
+
+      color:white;
+
+      font-size:17px;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.3s;
+    }
+
+    .submit-btn:hover{
+
+      transform:translateY(-2px);
+
+      opacity:0.95;
+    }
+
+    .small-text{
+
+      margin-top:18px;
+
+      color:#6b7280;
+
+      font-size:14px;
+    }
+
+    body.dark .small-text{
+      color:#9ca3af;
+    }
+
+    /* 반응형 */
+
+    @media(max-width:900px){
+
+      .hero-title{
+        font-size:58px;
+      }
+
+      .hero-sub{
+        font-size:18px;
+      }
+
+      .input-box{
+        flex-direction:column;
+      }
+
+      .submit-btn{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 햄버거 -->
+
+  <div
+  class="hamburger"
+  onclick="toggleMenu()">
+
+    ☰
+
+  </div>
+
+  <!-- 사이드바 -->
+
+  <div
+  class="sidebar"
+  id="sidebar">
+
+    <a
+    href="/dashboard"
+    class="menu-item">
+
+      🏠 Dashboard
+
+    </a>
+
+    <a
+    href="/history"
+    class="menu-item">
+
+      📚 최근 기록
+
+    </a>
+
+    <a
+    href="/favorites"
+    class="menu-item">
+
+      ⭐ 즐겨찾기
+
+    </a>
+
+    <a
+    href="/settings"
+    class="menu-item">
+
+      ⚙ 설정
+
+    </a>
+
+    <a
+    href="/logout"
+    class="menu-item">
+
+      🚪 로그아웃
+
+    </a>
+
+  </div>
+
+  <!-- 우측 상단 -->
+
+  <div class="top-right">
+
+    <button
+    class="icon-btn"
+    onclick="toggleDarkMode()">
+
+      🌙
+
+    </button>
+
+    <a
+    href="/login"
+    class="login-btn">
+
+      Login
+
+    </a>
+
+  </div>
+
+  <!-- 메인 -->
+
+  <main class="main">
+
+    <div class="hero">
+
+      <div class="logo">
+        TubeNote AI
+      </div>
+
+      <h1 class="hero-title">
+
+        AI가 유튜브를<br>
+
+        <span class="gradient">
+          자동으로 요약합니다
+        </span>
+
+      </h1>
+
+      <p class="hero-sub">
+
+        유튜브 링크만 입력하면<br>
+
+        AI가 핵심 내용을 빠르게 분석하고<br>
+
+        깔끔한 노트 형태로 정리해드립니다.
+
+      </p>
+
+      <!-- 입력 -->
+
+      <div class="glass">
+
+        <form
+        method="POST"
+        action="/summarize">
+
+          <div class="input-box">
+
+            <input
+            type="text"
+            name="youtube_url"
+            placeholder="유튜브 링크를 입력하세요"
+            required>
+
+            <button
+            type="submit"
+            class="submit-btn">
+
+              ✨ AI 요약 시작하기
+
+            </button>
+
+          </div>
+
+        </form>
+
+        <div class="small-text">
+
+          최대 1시간 영상까지 지원합니다
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+
+    function toggleMenu(){
+
+      document
+      .getElementById('sidebar')
+      .classList
+      .toggle('active');
+
+    }
+
+    function toggleDarkMode(){
+
+      document
+      .body
+      .classList
+      .toggle('dark');
+
+    }
+
+  </script>
+
+</body>
+</html>
